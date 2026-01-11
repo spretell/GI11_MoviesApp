@@ -1,0 +1,23 @@
+{
+  "name": "flixtwin",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "a node.js movie app using express and the TMDB api to display similar movies based on user search",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "node.js",
+    "express",
+    "TMDB",
+    "movies",
+    "search"
+  ],
+  "author": "stephanie pretell",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1"
+  }
+}

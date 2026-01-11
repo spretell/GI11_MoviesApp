@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlixTwin</title>
+
+    <!-- social icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- css link -->
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+
+  <body>
+    <header class="siteHeader">
+      <div class="headerInner">
+        <!-- hamburger icon -->
+        <button class="hamburger" type="button" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!-- app title -->
+        <div class="logo" aria-label="FlixTwin">FlixTwin</div>
+
+        <!-- social icons -->
+        <div class="headerRight">
+          <a
+            class="socialIcon"
+            href="https://github.com/spretell"
+            target="_blank"
+            aria-label="GitHub"
+          >
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a
+            class="socialIcon"
+            href="https://linkedin.com/in/stephaniepretell"
+            target="_blank"
+            aria-label="LinkedIn"
+          >
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- search row -->
+      <div class="searchRow">
+        <form id="searchForm" class="searchForm">
+          <input
+            id="query"
+            type="text"
+            placeholder="Search a movie (e.g., Ponyo)"
+            required
+            autocomplete="off"
+          />
+          <button type="submit" class="searchIconBtn" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+      </div>
+    </header>
+
+    <!-- slide-out menu -->
+    <nav class="sideMenu" id="sideMenu">
+      <button class="closeMenu" id="closeMenu" aria-label="Close menu">
+        ✕
+      </button>
+
+      <a href="/" class="menuLink">Home</a>
+      <a href="/about" class="menuLink">About</a>
+      <a
+        href="https://github.com/spretell"
+        target="_blank"
+        rel="noreferrer"
+        class="menuLink"
+      >
+        GitHub
+      </a>
+      <a
+        href="https://linkedin.com/in/stephaniepretell"
+        target="_blank"
+        rel="noreferrer"
+        class="menuLink"
+      >
+        LinkedIn
+      </a>
+    </nav>
+
+    <!-- dark overlay -->
+    <div class="menuOverlay" id="menuOverlay"></div>
+
+    <!-- hero img -->
+    <section class="hero" id="hero">
+      <div class="heroOverlay">
+        <h1 id="heroTitle">Search a movie to begin</h1>
+        <p id="heroTagline" class="heroTagline"></p>
+      </div>
+    </section>
+
+    <!-- movie profile -->
+    <main class="page">
+      <section class="profileCard" id="profileCard">
+        <div class="profileTop">
+          <div class="profileTopLeft">
+            <div class="profileTitleRow">
+              <h2 id="movieTitle" class="profileTitle reveal-on-scroll delay-1">
+                —
+              </h2>
+            </div>
+
+            <div id="movieMeta" class="profileGenres reveal-on-scroll delay-2">
+              —
+            </div>
+
+            <div class="profileStars">
+              <div id="movieStars" class="profileStars"></div>
+            </div>
+          </div>
+
+          <div class="profileTopRight">
+            <div class="stat">
+              <div class="statLabel">RATING</div>
+              <div id="statRating" class="statValue">—</div>
+            </div>
+            <div class="stat">
+              <div class="statLabel">RUNTIME</div>
+              <div id="statRuntime" class="statValue">—</div>
+            </div>
+            <div class="stat">
+              <div class="statLabel">LANGUAGE</div>
+              <div id="statLang" class="statValue">—</div>
+            </div>
+            <div class="stat">
+              <div class="statLabel">RELEASE</div>
+              <div id="statRelease" class="statValue">—</div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="profileDivider" />
+
+        <!-- main -->
+        <div class="profileMain">
+          <div class="posterWrap">
+            <img id="poster" alt="" />
+          </div>
+
+          <div class="profileBody">
+            <div class="bodyHeader">
+              <div class="bodyTitle">PLOT</div>
+              <a
+                id="homepageLink"
+                class="linkBtn"
+                href="#"
+                target="_blank"
+                rel="noreferrer"
+                style="display: none"
+              >
+                Official Website
+              </a>
+            </div>
+
+            <p id="movieOverview" class="overview reveal-on-scroll delay-2">
+              Search a movie to see its profile here.
+            </p>
+
+            <div class="underPlotRow">
+              <!-- bullet points -->
+              <ul id="movieBullets" class="bullets"></ul>
+
+              <!-- creds -->
+              <div class="creditsPanel">
+                <div class="creditBlock">
+                  <div class="creditLabel">DIRECTOR</div>
+                  <div
+                    id="directorName"
+                    class="creditValue reveal-on-scroll delay-3"
+                  >
+                    —
+                  </div>
+                </div>
+
+                <div class="creditBlock">
+                  <div class="creditLabel">WRITER</div>
+                  <div
+                    id="writerNames"
+                    class="creditValue reveal-on-scroll delay-4"
+                  >
+                    —
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- similar movies -->
+      <section class="relatedSection">
+        <div class="relatedHeader">
+          <h3 id="relatedTitle">Related Movies</h3>
+          <div class="relatedControls">
+            <button id="relLeft" type="button">‹</button>
+            <button id="relRight" type="button">›</button>
+          </div>
+        </div>
+
+        <div id="relatedList" class="relatedRow"></div>
+      </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="siteFooter">
+      <div class="footerInner">
+        <div class="footerCol">
+          <div class="footerBrand">FlixTwin</div>
+          <div class="footerSmall">Created by Stephanie Pretell</div>
+          <div class="footerLinks">
+            <a
+              href="https://github.com/spretell"
+              target="_blank"
+              aria-label="GitHub"
+            >
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a
+              href="https://linkedin.com/in/stephaniepretell"
+              target="_blank"
+              aria-label="LinkedIn"
+            >
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footerCol footerCenter">
+          <p class="quoteText">“Every film speaks to other films.”</p>
+          <div class="quoteAuthor">Jean-Luc Godard</div>
+        </div>
+
+        <div class="footerCol footerMenu">
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+        </div>
+      </div>
+
+      <div class="copyrightBar">
+        © <span id="year"></span> FlixTwin — All rights reserved.
+      </div>
+    </footer>
+
+    <!-- script link -->
+    <script src="/client.js"></script>
+  </body>
+</html>
